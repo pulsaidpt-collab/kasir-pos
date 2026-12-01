@@ -1,0 +1,8 @@
+{
+  "name": "Universal POS Indonesia",
+  "description": "Platform Point of Sale dan manajemen usaha multi-bisnis modern untuk berbagai jenis usaha di Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

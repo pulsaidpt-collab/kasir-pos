@@ -1,0 +1,2652 @@
+# MASTER PROMPT — UNIVERSAL POS INDONESIA
+## Modern Multi-Business POS & Business Management System
+
+Buat aplikasi full-stack bernama **Universal POS**, sebuah software Point of Sale dan manajemen usaha modern yang dapat digunakan oleh berbagai jenis usaha di Indonesia.
+
+Aplikasi harus benar-benar berfungsi, bukan sekadar prototype, mockup, landing page, atau dashboard statis.
+
+Aplikasi harus memiliki frontend, backend, database, authentication, authorization, business management, user management, transaksi, inventory, laporan, serta modul khusus untuk berbagai jenis bisnis.
+
+Aplikasi harus dirancang modular, scalable, modern, aman, dan dapat dikembangkan menjadi SaaS di masa depan.
+
+---
+
+# 1. TUJUAN APLIKASI
+
+Bangun satu sistem POS universal yang dapat digunakan oleh:
+
+- Toko retail.
+- Toko kelontong.
+- Minimarket.
+- Grosir.
+- Distributor.
+- Toko fashion.
+- Toko elektronik.
+- Toko bangunan.
+- Apotek.
+- Restoran.
+- Cafe.
+- Coffee shop.
+- Bakery.
+- Barbershop.
+- Salon.
+- Laundry.
+- Bengkel motor.
+- Bengkel mobil.
+- Rental barang.
+- Rental kendaraan.
+- PlayStation game center.
+- Hotel.
+- Penginapan.
+- Pet shop.
+- Furniture.
+- Bisnis makanan.
+- Bisnis jasa.
+- Online seller.
+- Bisnis custom.
+
+Sistem harus memiliki satu core engine yang sama dan modul bisnis yang dapat diaktifkan sesuai kebutuhan.
+
+Jangan membuat setiap jenis usaha menjadi aplikasi yang terpisah.
+
+Gunakan satu platform dengan Business Module Engine.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+## Frontend
+
+Gunakan:
+
+- Next.js versi terbaru yang stabil.
+- TypeScript.
+- React.
+- Tailwind CSS.
+- Modern component architecture.
+- Server-side rendering jika sesuai.
+- Responsive design.
+- PWA architecture jika memungkinkan.
+- Accessible components.
+
+Gunakan UI component yang modern, konsisten dan mudah dikembangkan.
+
+## Icon
+
+Gunakan:
+
+- Material Symbols Rounded atau Material Symbols Outlined.
+
+Ketentuan:
+
+- Jangan menggunakan Lucide.
+- Jangan menggunakan Font Awesome.
+- Jangan menggunakan emoji sebagai icon interface.
+- Jangan membuat semua icon berada dalam box.
+- Jangan membuat semua icon berada dalam lingkaran.
+- Jangan memberikan background warna pada setiap icon secara default.
+- Gunakan icon secara natural, minimalis dan konsisten.
+- Icon hanya menggunakan container jika konteksnya benar-benar membutuhkan.
+
+## Backend
+
+Gunakan backend yang terstruktur, aman dan scalable.
+
+- TypeScript.
+- Server-side API.
+- API validation menggunakan Zod.
+- Structured services.
+- Authentication.
+- Authorization.
+- RBAC.
+- Tenant isolation.
+- Database transactions.
+- Rate limiting.
+- Audit logs.
+
+Pisahkan:
+
+- UI.
+- API.
+- Business logic.
+- Database layer.
+- Authentication.
+- Authorization.
+- Business modules.
+
+Jangan menaruh business logic utama hanya di frontend.
+
+## Database
+
+Gunakan:
+
+<text>Google Cloud SQL for PostgreSQL</text>
+
+Database harus berupa relational database.
+
+Gunakan:
+
+- PostgreSQL.
+- Prisma ORM atau Drizzle ORM.
+- Database migrations.
+- Database seed.
+- UUID primary keys.
+- Foreign keys.
+- Proper indexes.
+- Unique constraints.
+- Database transactions.
+- Connection pooling jika diperlukan.
+
+Google Cloud SQL PostgreSQL adalah database utama.
+
+Jangan menggunakan Firebase Firestore sebagai database utama.
+
+Jangan mengganti PostgreSQL dengan database lokal.
+
+Jangan menggunakan localStorage sebagai pengganti database.
+
+## Google Cloud Infrastructure
+
+Target deployment:
+
+- Google Cloud Run: hosting aplikasi/backend.
+- Google Cloud SQL: PostgreSQL.
+- Google Cloud Storage: file, foto, dokumen, attachments.
+- Google Secret Manager: secret management.
+- Google Cloud Logging: logs.
+- Google Cloud Monitoring: monitoring.
+- Cloud SQL Connector atau private networking: koneksi database.
+
+Siapkan arsitektur agar aplikasi dapat deployment ke Google Cloud.
+
+Jangan menganggap database Cloud SQL telah tersedia sebelum konfigurasi dilakukan.
+
+Jika belum tersedia:
+
+- Bangun backend.
+- Bangun database schema.
+- Buat migration.
+- Buat konfigurasi koneksi.
+- Buat environment variable template.
+- Buat deployment instructions.
+- Buat database setup documentation.
+
+Jangan berpura-pura bahwa aplikasi telah terhubung ke Cloud SQL jika belum ada koneksi nyata.
+
+Jangan mengekspos credential database ke frontend.
+
+Jangan menaruh secrets di source code.
+
+---
+
+# 3. BAHASA APLIKASI
+
+Bahasa utama aplikasi adalah Bahasa Indonesia.
+
+Seluruh UI harus menggunakan Bahasa Indonesia yang mudah dipahami oleh pengguna usaha di Indonesia.
+
+Bahasa Indonesia harus diterapkan pada:
+
+- Sidebar.
+- Navbar.
+- Dashboard.
+- Menu.
+- Submenu.
+- Button.
+- Form.
+- Placeholder.
+- Modal.
+- Dialog.
+- Tooltip.
+- Notification.
+- Error message.
+- Validation message.
+- Loading state.
+- Empty state.
+- Confirmation dialog.
+- Receipt.
+- POS.
+- Inventory.
+- Purchase.
+- Finance.
+- Customer.
+- Supplier.
+- Employee.
+- Reports.
+- Settings.
+- User management.
+- Business modules.
+
+Gunakan bahasa yang natural.
+
+Jangan mencampurkan Bahasa Inggris secara tidak perlu.
+
+Istilah teknis boleh digunakan jika memang umum, tetapi utamakan Bahasa Indonesia.
+
+Contoh:
+
+- Dashboard → Ringkasan.
+- Point of Sale → Kasir.
+- Transaction → Transaksi.
+- Product → Produk.
+- Inventory → Stok Barang.
+- Stock Adjustment → Penyesuaian Stok.
+- Stock Transfer → Transfer Stok.
+- Purchase → Pembelian.
+- Supplier → Pemasok.
+- Customer → Pelanggan.
+- Accounts Receivable → Piutang.
+- Accounts Payable → Hutang.
+- Expense → Pengeluaran.
+- Reports → Laporan.
+- Employee → Pegawai.
+- User Management → Manajemen Pengguna.
+- Settings → Pengaturan.
+- Branch → Cabang.
+- Warehouse → Gudang.
+- Cash Management → Manajemen Kas.
+- Refund → Pengembalian.
+- Payment → Pembayaran.
+- Gross Profit → Laba Kotor.
+- Net Profit → Laba Bersih.
+- Low Stock → Stok Menipis.
+- Out of Stock → Stok Habis.
+- Hold Transaction → Tunda Transaksi.
+- Resume Transaction → Lanjutkan Transaksi.
+
+Default pengaturan regional:
+
+- Bahasa: Indonesia.
+- Mata uang: Rupiah (IDR).
+- Timezone: Asia/Jakarta.
+- Format tanggal: DD/MM/YYYY.
+- Format waktu: 24 jam.
+- Format angka: Indonesia.
+
+Contoh format:
+
+- Rp1.250.000.
+- 01/12/2026.
+- 20:30.
+
+Regional settings tetap dapat diubah oleh pemilik akun jika diperlukan.
+
+---
+
+# 4. DESIGN SYSTEM
+
+Buat UI yang modern, minimalis, premium, profesional dan nyaman digunakan sehari-hari.
+
+Inspirasi desain:
+
+- Google Material Design modern.
+- Linear.
+- Stripe Dashboard.
+- Vercel.
+- Modern SaaS.
+- Modern business management software.
+
+Jangan meniru secara langsung produk tertentu.
+
+## Prinsip desain
+
+- Minimalis.
+- Clean.
+- Flat.
+- Profesional.
+- Modern.
+- Responsif.
+- Mudah dipahami.
+- Cepat.
+- Informasi terstruktur.
+- Tidak berlebihan.
+- Tidak terlalu dekoratif.
+- Tidak terasa seperti template AI generik.
+
+## Hindari
+
+- Terlalu banyak box.
+- Terlalu banyak card.
+- Semua icon dibungkus kotak.
+- Semua icon diberi background.
+- Semua menu berbentuk card.
+- Border di setiap elemen.
+- Shadow tebal.
+- Glow.
+- Neon.
+- Gradient berlebihan.
+- Glassmorphism berlebihan.
+- Rounded corners berlebihan.
+- Animasi berlebihan.
+- UI terlalu kosong.
+- Icon terlalu besar.
+- Warna berlebihan.
+- Dashboard yang setiap statistiknya menjadi card terpisah.
+
+## Layout
+
+Gunakan:
+
+- Sidebar.
+- Topbar.
+- Main content.
+- Breadcrumb jika relevan.
+- Table.
+- Tabs.
+- Inline actions.
+- Section dividers.
+- Search.
+- Filter.
+- Modal.
+- Drawer jika sesuai.
+
+## Sidebar
+
+Sidebar harus sederhana dan modern.
+
+Icon langsung di samping label.
+
+Contoh:
+
+Ringkasan
+
+Kasir
+
+Transaksi
+
+Produk
+
+Stok Barang
+
+Pembelian
+
+Pelanggan
+
+Pemasok
+
+Pengeluaran
+
+Laporan
+
+Pegawai
+
+Pengaturan
+
+Jangan membuat setiap icon berada dalam kotak.
+
+Menu aktif menggunakan highlight yang ringan.
+
+Sidebar dapat:
+
+- Collapsed.
+- Expanded.
+- Responsive.
+- Diakses melalui drawer pada mobile.
+
+## Dashboard UI
+
+Gunakan kombinasi:
+
+- Statistik.
+- Angka besar.
+- Label kecil.
+- Grafik.
+- Tabel.
+- Section.
+- Divider.
+- Whitespace.
+
+Jangan membungkus seluruh statistik dalam card.
+
+Gunakan card hanya untuk informasi yang benar-benar perlu dikelompokkan.
+
+## Table UI
+
+Gunakan tabel modern.
+
+Fitur:
+
+- Search.
+- Sorting.
+- Pagination.
+- Filters.
+- Bulk actions.
+- Row actions.
+- Checkbox selection.
+- Column visibility jika diperlukan.
+
+Jangan membuat tabel menjadi card per baris.
+
+## Form UI
+
+Gunakan form sederhana dan terstruktur.
+
+- Group field berdasarkan konteks.
+- Gunakan separator.
+- Hindari card berlebihan.
+- Validation.
+- Loading state.
+- Error state.
+- Success feedback.
+
+## Modal
+
+Gunakan modal hanya ketika diperlukan.
+
+Jangan membuat modal bertingkat.
+
+## Theme
+
+Support:
+
+- Light mode.
+- Dark mode.
+
+Gunakan neutral background, slate, navy, charcoal, dan accent blue yang elegan.
+
+---
+
+# 5. AUTHENTICATION DAN ACCOUNT MANAGEMENT
+
+Buat authentication system yang aman.
+
+Fitur:
+
+- Login.
+- Logout.
+- Register jika diizinkan.
+- Forgot password.
+- Reset password.
+- Session management.
+- Account verification jika diperlukan.
+- Password security.
+- Login history.
+- Session revocation.
+
+Gunakan password hashing yang aman.
+
+Gunakan Argon2id atau mekanisme hashing yang sesuai.
+
+Jangan menyimpan password dalam plain text.
+
+Implementasikan session yang aman.
+
+## Account owner
+
+Setiap akun memiliki pemilik akun.
+
+Pemilik akun memiliki hak penuh terhadap bisnis yang dimilikinya.
+
+Owner dapat mengelola:
+
+- Business.
+- Branch.
+- Warehouse.
+- Employees.
+- Users.
+- Roles.
+- Permissions.
+- Modules.
+- Products.
+- Inventory.
+- Transactions.
+- Finance.
+- Reports.
+- Settings.
+
+Owner tidak boleh kehilangan akses akibat tindakan admin biasa.
+
+Owner harus memiliki protected permissions.
+
+---
+
+# 6. MULTI-BUSINESS
+
+Support satu akun yang memiliki banyak usaha.
+
+Contoh:
+
+Pengguna memiliki:
+
+- Toko pulsa.
+- Toko pakaian.
+- Cafe.
+- Bengkel.
+
+Setiap bisnis memiliki:
+
+- Business profile.
+- Business type.
+- Logo.
+- Settings.
+- Products.
+- Customers.
+- Suppliers.
+- Employees.
+- Branches.
+- Warehouses.
+- Transactions.
+- Reports.
+- Modules.
+
+Business switcher harus tersedia.
+
+Saat pengguna berpindah bisnis, data dan menu harus menyesuaikan bisnis tersebut.
+
+Setiap bisnis memiliki konfigurasi sendiri.
+
+Jangan mencampurkan data transaksi antar bisnis.
+
+---
+
+# 7. BUSINESS CONFIGURATION ENGINE
+
+Buat Business Configuration Engine.
+
+Saat setup pertama:
+
+Pengguna dapat:
+
+1. Membuat bisnis.
+2. Mengisi nama usaha.
+3. Memilih jenis usaha.
+4. Mengisi informasi usaha.
+5. Mengatur mata uang.
+6. Mengatur pajak.
+7. Mengatur cabang.
+8. Mengatur gudang.
+9. Memilih modul.
+10. Mengatur pembayaran.
+11. Mengatur produk atau layanan.
+12. Menyelesaikan setup.
+
+Business type harus mengaktifkan workflow yang sesuai.
+
+Konfigurasi mencakup:
+
+- Business type.
+- Business name.
+- Logo.
+- Address.
+- Contact.
+- Currency.
+- Timezone.
+- Tax.
+- Receipt.
+- Inventory mode.
+- Pricing mode.
+- Transaction mode.
+- Enabled modules.
+- Payment methods.
+- Product configuration.
+- Service configuration.
+- Customer configuration.
+- Supplier configuration.
+- Custom fields.
+- Business workflow.
+- Branch configuration.
+- Warehouse configuration.
+
+Menu aplikasi harus dinamis.
+
+Modul dapat diaktifkan atau dinonaktifkan.
+
+Menonaktifkan modul tidak boleh menghapus data historis.
+
+---
+
+# 8. BUSINESS TYPES
+
+Sediakan kategori bisnis:
+
+1. Retail.
+2. Toko kelontong.
+3. Minimarket.
+4. Grosir.
+5. Distributor.
+6. Fashion.
+7. Elektronik.
+8. Toko bangunan.
+9. Apotek.
+10. Restoran.
+11. Cafe.
+12. Coffee shop.
+13. Bakery.
+14. Barbershop.
+15. Salon.
+16. Laundry.
+17. Bengkel motor.
+18. Bengkel mobil.
+19. Rental barang.
+20. Rental kendaraan.
+21. PlayStation game center.
+22. Hotel.
+23. Penginapan.
+24. Pet shop.
+25. Furniture.
+26. Food business.
+27. Service business.
+28. Online seller.
+29. Custom business.
+
+Business type harus benar-benar menentukan modul dan workflow.
+
+---
+
+# 9. DASHBOARD
+
+Buat dashboard yang dinamis berdasarkan business type.
+
+Dashboard default menampilkan:
+
+- Penjualan hari ini.
+- Total transaksi.
+- Laba kotor.
+- Laba bersih jika perhitungan tersedia.
+- Total diskon.
+- Total pajak.
+- Penjualan tunai.
+- Penjualan non-tunai.
+- Piutang.
+- Hutang.
+- Produk terlaris.
+- Layanan terlaris.
+- Stok menipis.
+- Stok habis.
+- Nilai stok.
+- Transaksi terbaru.
+- Grafik penjualan.
+- Grafik laba.
+- Penjualan berdasarkan metode pembayaran.
+- Pelanggan terbaik.
+- Aktivitas terbaru.
+
+Semua data harus berasal dari database.
+
+Dashboard harus memiliki:
+
+- Date filter.
+- Period filter.
+- Branch filter jika permission memungkinkan.
+
+Jangan menggunakan data dummy untuk dashboard setelah database tersedia.
+
+Jangan menampilkan laba jika data modal atau biaya belum cukup untuk perhitungan yang benar.
+
+---
+
+# 10. POS / KASIR
+
+Buat sistem POS yang benar-benar berfungsi.
+
+POS harus dioptimalkan untuk transaksi cepat.
+
+## Fitur POS
+
+- Search produk.
+- Barcode scanner.
+- Category filter.
+- Product grid.
+- Product list.
+- Quick select.
+- Service selection.
+- Cart.
+- Quantity.
+- Unit.
+- Price.
+- Price editing berdasarkan permission.
+- Item discount.
+- Transaction discount.
+- Tax.
+- Customer.
+- Walk-in customer.
+- Customer notes.
+- Hold transaction.
+- Resume transaction.
+- Multiple held transactions.
+- Split payment.
+- Partial payment.
+- Cash.
+- Transfer bank.
+- QR payment.
+- E-wallet.
+- Card.
+- Custom payment methods.
+- Change calculation.
+- Receipt preview.
+- Print receipt.
+- Download receipt.
+- Transaction notes.
+- Refund.
+- Void transaction.
+- Transaction history.
+
+## Barcode scanner
+
+Support scanner yang berfungsi sebagai keyboard input.
+
+Saat barcode dipindai:
+
+- Cari barcode.
+- Tambahkan produk.
+- Update quantity jika produk sudah ada.
+- Tampilkan feedback.
+- Jangan memerlukan klik manual jika workflow memungkinkan.
+
+## Keyboard shortcuts
+
+Sediakan shortcut:
+
+- F1: Cari produk.
+- F2: Pilih pelanggan.
+- F4: Tunda transaksi.
+- F8: Pembayaran.
+- ESC: Tutup dialog.
+- Enter: Konfirmasi sesuai konteks.
+- Delete: Hapus item terpilih jika diizinkan.
+
+Shortcut harus dapat dikustomisasi.
+
+## Checkout
+
+Checkout harus:
+
+1. Validasi cart.
+2. Validasi harga.
+3. Validasi stock.
+4. Validasi discount.
+5. Validasi payment.
+6. Menghitung total.
+7. Membuat transaksi.
+8. Membuat sale items.
+9. Membuat payment records.
+10. Mengurangi stock.
+11. Membuat stock movements.
+12. Mengupdate cash session jika relevan.
+13. Menyimpan customer balance jika credit sale.
+14. Membuat audit record.
+15. Menghasilkan transaction number.
+16. Menghasilkan receipt.
+
+Seluruh checkout harus berjalan menggunakan database transaction.
+
+---
+
+# 11. TRANSACTION MANAGEMENT
+
+Buat halaman transaksi.
+
+Fitur:
+
+- Semua transaksi.
+- Search.
+- Filter.
+- Date range.
+- Branch.
+- Cashier.
+- Payment method.
+- Customer.
+- Status.
+- Detail transaksi.
+- Receipt.
+- Print.
+- Refund.
+- Void jika diizinkan.
+- Transaction history.
+- Transaction notes.
+
+Status transaksi:
+
+- Selesai.
+- Sebagian dibayar.
+- Hutang.
+- Dikembalikan sebagian.
+- Dikembalikan.
+- Dibatalkan.
+
+Jangan menghapus transaksi keuangan secara permanen.
+
+Gunakan mekanisme reversal dan audit.
+
+---
+
+# 12. PRODUCT MANAGEMENT
+
+Buat manajemen produk.
+
+Fitur:
+
+- Tambah produk.
+- Edit produk.
+- Detail produk.
+- Delete atau archive.
+- SKU.
+- Barcode.
+- Multiple barcodes.
+- Product name.
+- Description.
+- Category.
+- Brand.
+- Unit.
+- Purchase price.
+- Selling price.
+- Wholesale price.
+- Price levels.
+- Stock.
+- Minimum stock.
+- Maximum stock.
+- Product variants.
+- Product image.
+- Product status.
+- Product tags.
+- Supplier.
+- Product notes.
+- Custom fields.
+
+Support:
+
+- Produk.
+- Jasa.
+- Produk komposit.
+- Bundling.
+- Bahan baku.
+- Produk jadi.
+
+Produk dapat memiliki variant:
+
+- Size.
+- Color.
+- Model.
+- Custom variant.
+
+---
+
+# 13. INVENTORY MANAGEMENT
+
+Buat inventory system.
+
+Fitur:
+
+- Stok.
+- Stock movement.
+- Stock adjustment.
+- Stock opname.
+- Stock history.
+- Minimum stock.
+- Maximum stock.
+- Low stock alert.
+- Out of stock.
+- Stock valuation.
+- Batch.
+- Lot.
+- Expiration date.
+- Serial number.
+- Reserved stock.
+- Stock transfer.
+- Multiple warehouses.
+- Multiple branches.
+- Inventory audit.
+
+Gunakan inventory ledger.
+
+Setiap perubahan stok harus dicatat.
+
+Jangan hanya mengubah angka stock tanpa stock movement.
+
+Stock movement mencatat:
+
+- Movement ID.
+- Business ID.
+- Branch ID.
+- Warehouse ID.
+- Product ID.
+- Movement type.
+- Quantity.
+- Unit.
+- Reference.
+- Transaction ID jika ada.
+- User.
+- Timestamp.
+- Notes.
+
+Movement types:
+
+- Purchase.
+- Sale.
+- Return.
+- Adjustment.
+- Transfer.
+- Opening stock.
+- Damage.
+- Expired.
+- Production.
+- Consumption.
+
+---
+
+# 14. MULTI-WAREHOUSE
+
+Support:
+
+- Multiple warehouses.
+- Warehouse location.
+- Stock per warehouse.
+- Stock transfer.
+- Transfer approval.
+- Transfer history.
+- Stock receiving.
+- Stock sending.
+- Warehouse-specific inventory.
+- Warehouse-specific pricing jika diperlukan.
+
+---
+
+# 15. PURCHASE MANAGEMENT
+
+Buat sistem pembelian.
+
+Fitur:
+
+- Purchase order.
+- Supplier.
+- Purchase items.
+- Purchase price.
+- Purchase discount.
+- Purchase tax.
+- Purchase expenses.
+- Purchase invoice.
+- Goods receiving.
+- Partial receiving.
+- Purchase returns.
+- Supplier payment.
+- Purchase history.
+- Purchase approval.
+- Purchase cost tracking.
+
+Workflow:
+
+1. Membuat purchase order.
+2. Memilih supplier.
+3. Menambahkan produk.
+4. Menentukan quantity.
+5. Menentukan harga.
+6. Menentukan discount.
+7. Menentukan tax.
+8. Mengirim atau menyimpan purchase order.
+9. Menerima barang.
+10. Memperbarui stok.
+11. Membuat inventory movement.
+12. Membuat payable jika belum lunas.
+13. Membuat pembayaran jika diperlukan.
+
+Goods receiving harus menggunakan database transaction.
+
+---
+
+# 16. SUPPLIER MANAGEMENT
+
+Buat:
+
+- Supplier profile.
+- Supplier name.
+- Phone.
+- Email.
+- Address.
+- Contact person.
+- Products.
+- Purchase history.
+- Supplier balance.
+- Supplier debt.
+- Payment history.
+- Notes.
+- Documents.
+
+---
+
+# 17. CUSTOMER MANAGEMENT
+
+Buat CRM sederhana dan praktis.
+
+Fitur:
+
+- Customer profile.
+- Name.
+- Phone.
+- Email.
+- Address.
+- Customer group.
+- Customer type.
+- Loyalty points.
+- Membership.
+- Customer balance.
+- Credit limit.
+- Purchase history.
+- Purchase statistics.
+- Notes.
+- Custom price.
+- Discount.
+- Customer tags.
+
+Support walk-in customer.
+
+---
+
+# 18. ACCOUNTS RECEIVABLE
+
+Buat sistem piutang.
+
+Fitur:
+
+- Credit sale.
+- Partial payment.
+- Installment.
+- Customer balance.
+- Due date.
+- Payment history.
+- Receivable aging.
+- Overdue.
+- Credit limit.
+- Collection tracking.
+- Receivable reports.
+
+---
+
+# 19. ACCOUNTS PAYABLE
+
+Buat sistem hutang.
+
+Fitur:
+
+- Supplier credit.
+- Partial payment.
+- Due date.
+- Supplier balance.
+- Payment history.
+- Payable aging.
+- Outstanding debt.
+- Payment schedule.
+
+---
+
+# 20. EXPENSE MANAGEMENT
+
+Buat sistem pengeluaran.
+
+Fitur:
+
+- Expense.
+- Expense category.
+- Description.
+- Date.
+- Amount.
+- Payment method.
+- Attachment.
+- Recurring expense.
+- Expense report.
+
+Expense categories dapat dikustomisasi.
+
+---
+
+# 21. CASH MANAGEMENT
+
+Buat cash management.
+
+Fitur:
+
+- Cash drawer.
+- Opening balance.
+- Closing balance.
+- Cash in.
+- Cash out.
+- Cash withdrawal.
+- Cash deposit.
+- Cashier shift.
+- Shift management.
+- Cash reconciliation.
+- Cash discrepancy.
+- Shift report.
+- Cash movement history.
+
+## Cashier shift workflow
+
+1. Kasir membuka shift.
+2. Memasukkan modal awal.
+3. Melakukan transaksi.
+4. Cash in atau cash out jika diizinkan.
+5. Menutup shift.
+6. Menghitung cash.
+7. Menampilkan expected cash.
+8. Menampilkan actual cash.
+9. Menampilkan discrepancy.
+10. Menyimpan laporan shift.
+
+---
+
+# 22. REPORTS
+
+Buat sistem laporan.
+
+Laporan:
+
+- Penjualan.
+- Penjualan harian.
+- Penjualan mingguan.
+- Penjualan bulanan.
+- Penjualan tahunan.
+- Laba kotor.
+- Laba bersih jika data memadai.
+- Produk terjual.
+- Category sales.
+- Cashier sales.
+- Customer sales.
+- Branch sales.
+- Payment method.
+- Inventory.
+- Stock movement.
+- Stock valuation.
+- Stock opname.
+- Purchase.
+- Supplier.
+- Expenses.
+- Receivables.
+- Payables.
+- Cash.
+- Tax.
+- Refund.
+- Discount.
+- Shift.
+
+Filter:
+
+- Date range.
+- Product.
+- Category.
+- Customer.
+- Supplier.
+- Cashier.
+- Branch.
+- Warehouse.
+- Payment method.
+
+Support:
+
+- CSV.
+- Excel jika memungkinkan.
+- Print.
+- PDF jika memungkinkan.
+
+Semua laporan harus berasal dari data database.
+
+---
+
+# 23. RESTAURANT MODULE
+
+Jika business type restoran, aktifkan:
+
+- Table management.
+- Table layout.
+- Table status.
+- Dine-in.
+- Takeaway.
+- Delivery.
+- Table orders.
+- Kitchen orders.
+- Kitchen display system.
+- Order status.
+- Menu.
+- Menu variants.
+- Modifiers.
+- Toppings.
+- Recipes.
+- Ingredient inventory.
+- Recipe-based stock deduction.
+- Split bill.
+- Merge tables.
+- Move table.
+- Kitchen ticket printing.
+
+Status order:
+
+- Baru.
+- Diproses.
+- Siap.
+- Disajikan.
+- Selesai.
+- Dibatalkan.
+
+---
+
+# 24. CAFE MODULE
+
+Jika business type cafe:
+
+- Menu.
+- Menu variants.
+- Size.
+- Toppings.
+- Sugar level.
+- Ice level.
+- Modifiers.
+- Recipes.
+- Ingredient inventory.
+- Kitchen/bar display.
+- Takeaway.
+- Dine-in.
+- Order management.
+- Customer order notes.
+
+---
+
+# 25. BARBERSHOP AND SALON MODULE
+
+Jika bisnis salon atau barbershop:
+
+- Appointment.
+- Booking.
+- Calendar.
+- Employee.
+- Barber.
+- Stylist.
+- Service catalog.
+- Service duration.
+- Commission.
+- Customer history.
+- Walk-in queue.
+- Waiting list.
+- Customer preferences.
+- Service order.
+- Service payment.
+
+---
+
+# 26. LAUNDRY MODULE
+
+Jika bisnis laundry:
+
+- Laundry orders.
+- Customer.
+- Weight-based pricing.
+- Item-based pricing.
+- Service type.
+- Express service.
+- Order tracking.
+- Status tracking.
+- Received.
+- Washing.
+- Drying.
+- Ironing.
+- Ready.
+- Completed.
+- Estimated completion.
+- Payment status.
+- Receipt.
+- Laundry notes.
+
+---
+
+# 27. WORKSHOP MODULE
+
+Jika bisnis bengkel:
+
+- Vehicle registration.
+- Vehicle brand.
+- Vehicle model.
+- Plate number.
+- Customer.
+- Service order.
+- Mechanic.
+- Spare parts.
+- Service checklist.
+- Repair status.
+- Labor fee.
+- Parts cost.
+- Service history.
+- Warranty.
+- Service invoice.
+
+---
+
+# 28. RENTAL MODULE
+
+Jika bisnis rental:
+
+- Rental items.
+- Availability.
+- Booking.
+- Rental calendar.
+- Rental duration.
+- Rental pricing.
+- Deposit.
+- Check-out.
+- Check-in.
+- Late fees.
+- Damage charges.
+- Rental status.
+- Customer records.
+- Rental contracts.
+- Rental history.
+- Rental payment.
+
+Rental availability harus memperhitungkan jadwal booking yang aktif.
+
+---
+
+# 29. PLAYSTATION / GAME CENTER MODULE
+
+Jika bisnis game center:
+
+- Console management.
+- Console number.
+- Room management.
+- Timer.
+- Start session.
+- Stop session.
+- Pause session.
+- Resume session.
+- Hourly pricing.
+- Package pricing.
+- Session history.
+- Snacks.
+- Drinks.
+- Billing.
+- Console status.
+- Game library.
+
+Timer harus berfungsi secara nyata.
+
+Durasi dan billing harus dihitung secara server-side.
+
+---
+
+# 30. HOTEL / PENGINAPAN MODULE
+
+Jika bisnis hotel atau penginapan:
+
+- Room management.
+- Room types.
+- Booking.
+- Check-in.
+- Check-out.
+- Guest.
+- Room status.
+- Occupancy.
+- Nightly pricing.
+- Additional charges.
+- Deposit.
+- Invoice.
+- Booking history.
+- Calendar.
+
+---
+
+# 31. WHOLESALE / DISTRIBUTOR MODULE
+
+Jika bisnis grosir atau distributor:
+
+- Wholesale pricing.
+- Minimum quantity.
+- Multiple price levels.
+- Bulk purchase.
+- Bulk sale.
+- Sales agents.
+- Sales commission.
+- Credit customer.
+- Distribution.
+- Delivery tracking.
+- Warehouse management.
+- Customer-specific price.
+
+---
+
+# 32. CUSTOM BUSINESS MODULE
+
+Sediakan Custom Business.
+
+Owner dapat mengatur:
+
+- Business name.
+- Business category.
+- Products.
+- Services.
+- Custom fields.
+- Custom modules.
+- Custom workflows.
+- Custom pricing.
+- Inventory behavior.
+- Transaction behavior.
+- Payment methods.
+- Reporting fields.
+
+Custom business harus tetap menggunakan core POS engine.
+
+Jangan membuat custom business sebagai sistem terpisah.
+
+---
+
+# 33. EMPLOYEE MANAGEMENT
+
+Buat sistem pegawai.
+
+Fitur:
+
+- Employee profile.
+- Employee name.
+- Phone.
+- Email.
+- Address.
+- Username.
+- User account.
+- Role.
+- Branch.
+- Warehouse.
+- Status.
+- Commission.
+- Attendance jika modul diaktifkan.
+- Activity history.
+- Login history.
+
+Pegawai dapat memiliki atau tidak memiliki akun login.
+
+Pegawai dan user account harus dapat dikelola secara terpisah sesuai desain.
+
+---
+
+# 34. USER MANAGEMENT — OWNER CONTROL
+
+Ini adalah fitur penting.
+
+Pemilik akun harus dapat mengatur pengguna yang memiliki akses ke bisnisnya.
+
+Buat halaman Manajemen Pengguna.
+
+Owner dapat:
+
+- Menambahkan pengguna.
+- Mengundang pengguna.
+- Membuat user account.
+- Mengedit pengguna.
+- Menghapus akses.
+- Menonaktifkan pengguna.
+- Mengaktifkan kembali pengguna.
+- Mengatur username.
+- Mengatur nama.
+- Mengatur email.
+- Mengatur nomor telepon.
+- Mengatur role.
+- Mengatur permission.
+- Mengatur cabang.
+- Mengatur gudang.
+- Mengatur modul.
+- Mengatur status.
+- Mengatur PIN kasir jika tersedia.
+- Mengirim reset password.
+- Melihat login history.
+- Melihat aktivitas pengguna.
+- Mencabut sesi aktif.
+
+Owner memiliki kontrol penuh terhadap users dalam bisnisnya.
+
+## User table
+
+Tampilkan:
+
+- Nama.
+- Username.
+- Email.
+- Role.
+- Cabang.
+- Status.
+- Terakhir login.
+- Aksi.
+
+Status:
+
+- Aktif.
+- Nonaktif.
+- Menunggu undangan.
+- Dibatasi jika diperlukan.
+
+## User actions
+
+- Tambah.
+- Edit.
+- Detail.
+- Atur akses.
+- Atur role.
+- Atur cabang.
+- Atur modul.
+- Nonaktifkan.
+- Aktifkan.
+- Reset password.
+- Cabut sesi.
+
+Gunakan table UI, bukan card per pengguna.
+
+---
+
+# 35. ROLE MANAGEMENT
+
+Sediakan role default:
+
+## Owner
+
+Pemilik akun.
+
+Memiliki akses penuh terhadap bisnis miliknya.
+
+Owner dapat:
+
+- Melihat seluruh data.
+- Mengelola bisnis.
+- Mengelola cabang.
+- Mengelola gudang.
+- Mengelola users.
+- Mengelola roles.
+- Mengelola permissions.
+- Mengelola modules.
+- Mengelola inventory.
+- Mengelola purchases.
+- Mengelola sales.
+- Mengelola finance.
+- Mengelola reports.
+- Mengelola settings.
+
+Owner tidak boleh dapat dihapus atau dinonaktifkan oleh Admin biasa.
+
+## Admin
+
+Admin operasional.
+
+Permission Admin ditentukan Owner.
+
+Admin tidak otomatis memiliki permission:
+
+- Mengubah Owner.
+- Menghapus Owner.
+- Mengambil alih kepemilikan.
+- Mengubah protected security settings.
+- Mengakses data bisnis lain.
+- Mengakses billing atau subscription jika dipisahkan.
+
+## Manajer
+
+Manajer dapat mengakses operasional sesuai permission.
+
+## Kasir
+
+Kasir memiliki akses terbatas:
+
+- POS.
+- Transaksi sesuai permission.
+- Shift.
+- Produk.
+- Pelanggan.
+- Informasi stok.
+
+Kasir tidak otomatis memiliki akses ke:
+
+- Profit.
+- Finance.
+- Settings.
+- User management.
+- Sensitive reports.
+
+## Pegawai
+
+Role pegawai fleksibel.
+
+Owner dapat menentukan permission.
+
+---
+
+# 36. CUSTOM ROLE
+
+Owner dapat membuat role sendiri.
+
+Contoh:
+
+- Admin Toko.
+- Admin Cabang.
+- Supervisor.
+- Kasir Senior.
+- Kasir.
+- Operator.
+- Staf Gudang.
+- Staf Pembelian.
+- Staf Finance.
+- Staf Inventory.
+
+Owner dapat:
+
+- Membuat role.
+- Mengedit role.
+- Menghapus role jika tidak sedang digunakan atau setelah reassignment.
+- Menentukan permission.
+- Menentukan module access.
+- Menentukan branch access.
+- Menentukan warehouse access.
+
+---
+
+# 37. PERMISSION MATRIX
+
+Buat permission matrix.
+
+Permission harus granular.
+
+Kategori permission:
+
+- View.
+- Create.
+- Update.
+- Delete.
+- Approve.
+- Cancel.
+- Refund.
+- Discount.
+- Change price.
+- View cost.
+- View profit.
+- View reports.
+- Export.
+- Manage inventory.
+- Manage purchases.
+- Manage customers.
+- Manage suppliers.
+- Manage employees.
+- Manage users.
+- Manage roles.
+- Manage branches.
+- Manage settings.
+
+Permission harus berdasarkan modul.
+
+Contoh:
+
+## POS
+
+- View POS.
+- Create transaction.
+- Change price.
+- Apply discount.
+- Hold transaction.
+- Resume transaction.
+- Refund.
+- Void.
+- View transaction history.
+
+## Inventory
+
+- View inventory.
+- Stock adjustment.
+- Stock opname.
+- Stock transfer.
+- View stock valuation.
+- View inventory history.
+
+## Reports
+
+- View sales.
+- View profit.
+- View finance.
+- Export reports.
+
+## Users
+
+- View users.
+- Create users.
+- Update users.
+- Deactivate users.
+- Manage roles.
+- Manage permissions.
+
+## Finance
+
+- View expenses.
+- Manage expenses.
+- View receivables.
+- Manage receivables.
+- View payables.
+- Manage payables.
+- View cash.
+
+Owner dapat menentukan setiap permission secara individual.
+
+---
+
+# 38. BRANCH ACCESS CONTROL
+
+Owner dapat mengatur cabang yang dapat diakses user.
+
+Pilihan:
+
+- Semua cabang.
+- Satu cabang.
+- Beberapa cabang.
+- Cabang tertentu.
+
+Owner dapat mengatur warehouse access.
+
+Contoh:
+
+- Kasir hanya dapat mengakses Cabang A.
+- Manajer dapat mengakses Cabang A dan B.
+- Staf gudang hanya dapat mengakses Gudang 1.
+- Admin cabang hanya dapat mengelola cabang tertentu.
+
+Branch access harus diterapkan di backend.
+
+Jangan hanya menyembunyikan cabang di UI.
+
+---
+
+# 39. MODULE ACCESS CONTROL
+
+Owner dapat menentukan modul yang dapat diakses user.
+
+Contoh:
+
+Kasir:
+
+- POS.
+- Produk.
+- Pelanggan.
+
+Staf gudang:
+
+- Inventory.
+- Stock movement.
+- Stock transfer.
+
+Staf finance:
+
+- Finance.
+- Expenses.
+- Receivables.
+- Payables.
+
+Manajer:
+
+- POS.
+- Inventory.
+- Purchase.
+- Reports sesuai permission.
+
+Module access harus divalidasi di backend.
+
+---
+
+# 40. USER SECURITY
+
+Implementasikan:
+
+- Password hashing.
+- Secure authentication.
+- Session management.
+- Session expiration.
+- Session revocation.
+- RBAC.
+- Permission-based authorization.
+- Tenant isolation.
+- Branch isolation.
+- Login history.
+- Audit log.
+- Password reset.
+- User deactivation.
+- Account suspension.
+
+Jika user dinonaktifkan:
+
+- User tidak boleh login.
+- Sesi aktif harus dicabut.
+- API access harus dihentikan.
+- Perubahan dicatat.
+
+Owner harus dilindungi.
+
+Perubahan permission harus dicatat dalam audit log.
+
+---
+
+# 41. SUPER ADMIN — PLATFORM OPERATOR
+
+Jika aplikasi dikembangkan menjadi SaaS, siapkan role Super Admin terpisah dari Owner bisnis.
+
+Super Admin adalah operator platform, bukan pemilik usaha.
+
+Super Admin memiliki akses platform-level sesuai security policy.
+
+Super Admin dapat mengelola:
+
+- Tenant / businesses.
+- Account status.
+- Platform users.
+- System settings.
+- Platform monitoring.
+- Platform logs.
+- Application health.
+- Tenant statistics.
+- Platform maintenance.
+
+Super Admin tidak boleh otomatis memiliki akses bebas terhadap data transaksi sensitif seluruh bisnis.
+
+Akses data tenant harus dibatasi, tercatat, dan memiliki audit trail.
+
+Super Admin dan Owner bisnis adalah dua role yang berbeda.
+
+Super Admin tidak boleh menjadi role biasa yang dapat diberikan oleh Owner bisnis.
+
+Super Admin hanya dibuat melalui proses platform-level yang aman.
+
+Jangan membuat Super Admin hanya dengan hidden frontend menu.
+
+Authorization Super Admin harus ditegakkan di backend.
+
+Jika platform-level functionality belum diimplementasikan, jangan menampilkan fitur seolah-olah sudah berfungsi.
+
+---
+
+# 42. MULTI-TENANT ARCHITECTURE
+
+Buat arsitektur tenant-aware.
+
+Setiap bisnis memiliki data terisolasi.
+
+Database tables harus memiliki business_id atau tenant identifier sesuai kebutuhan.
+
+Setiap query harus memastikan business access.
+
+Implementasikan:
+
+- Business isolation.
+- User isolation.
+- Branch isolation.
+- Warehouse isolation.
+- Module access.
+- Permission checks.
+
+Jangan mengandalkan frontend untuk keamanan tenant.
+
+Jangan memungkinkan user mengakses data bisnis lain dengan mengubah ID pada URL atau API request.
+
+Validasi business ownership pada backend.
+
+---
+
+# 43. DATABASE SCHEMA
+
+Gunakan Cloud SQL PostgreSQL.
+
+Buat database schema yang lengkap.
+
+Minimal:
+
+- users.
+- user_sessions.
+- businesses.
+- business_settings.
+- business_modules.
+- business_members.
+- branches.
+- warehouses.
+- warehouse_locations.
+- employees.
+- roles.
+- permissions.
+- role_permissions.
+- business_member_roles.
+- branch_user_access.
+- warehouse_user_access.
+- module_user_access.
+- login_history.
+- customers.
+- customer_groups.
+- customer_points.
+- suppliers.
+- products.
+- product_variants.
+- product_barcodes.
+- product_categories.
+- product_units.
+- unit_conversions.
+- price_levels.
+- product_prices.
+- inventories.
+- stock_movements.
+- stock_adjustments.
+- stock_adjustment_items.
+- stock_transfers.
+- stock_transfer_items.
+- purchase_orders.
+- purchase_order_items.
+- goods_receipts.
+- goods_receipt_items.
+- purchases.
+- purchase_items.
+- purchase_returns.
+- purchase_return_items.
+- sales.
+- sale_items.
+- sale_payments.
+- payment_methods.
+- held_transactions.
+- refunds.
+- refund_items.
+- cash_sessions.
+- cash_movements.
+- expenses.
+- expense_categories.
+- receivables.
+- receivable_payments.
+- payables.
+- payable_payments.
+- tax_settings.
+- audit_logs.
+- notifications.
+
+Business-specific:
+
+- restaurant_tables.
+- kitchen_orders.
+- kitchen_order_items.
+- recipes.
+- recipe_items.
+- service_bookings.
+- service_orders.
+- laundry_orders.
+- rental_items.
+- rental_contracts.
+- rental_transactions.
+- gaming_consoles.
+- gaming_sessions.
+- hotel_rooms.
+- hotel_bookings.
+- vehicles.
+- workshop_orders.
+- workshop_order_items.
+
+Gunakan:
+
+- UUID.
+- Foreign keys.
+- Indexes.
+- Unique constraints.
+- Created_at.
+- Updated_at.
+- Soft delete jika sesuai.
+- Tenant isolation.
+- Transaction-safe operations.
+
+Buat database migration yang benar-benar dapat dijalankan.
+
+Buat seed data.
+
+Seed data harus mencakup:
+
+- Demo business.
+- Demo users.
+- Demo roles.
+- Demo products.
+- Demo categories.
+- Demo customers.
+- Demo suppliers.
+- Demo transactions.
+- Demo inventory.
+- Demo branches.
+
+Seed data hanya untuk environment development atau demo.
+
+Jangan memasukkan demo accounts ke production secara otomatis.
+
+---
+
+# 44. FINANCIAL DATA INTEGRITY
+
+Semua transaksi finansial harus aman.
+
+Gunakan database transactions untuk:
+
+- Checkout.
+- Payment.
+- Stock deduction.
+- Goods receiving.
+- Refund.
+- Stock transfer.
+- Cash movements.
+- Receivables.
+- Payables.
+
+Gunakan decimal atau integer monetary calculations.
+
+Jangan menggunakan floating point untuk perhitungan keuangan.
+
+Buat transaction numbers yang unik.
+
+Gunakan idempotency jika diperlukan untuk mencegah checkout ganda.
+
+Jangan menghapus transaksi keuangan permanen.
+
+Gunakan reversal, cancellation atau refund dengan audit.
+
+---
+
+# 45. SETTINGS
+
+Buat halaman pengaturan.
+
+## Pengaturan bisnis
+
+- Nama bisnis.
+- Logo.
+- Alamat.
+- Nomor telepon.
+- Email.
+- Currency.
+- Timezone.
+- Tax.
+- Receipt.
+
+## Pengaturan cabang
+
+- Branch.
+- Branch contact.
+- Branch address.
+- Branch settings.
+
+## Pengaturan gudang
+
+- Warehouse.
+- Warehouse location.
+- Stock configuration.
+
+## Pengaturan POS
+
+- POS layout.
+- Keyboard shortcuts.
+- Barcode.
+- Receipt.
+- Discount.
+- Tax.
+- Payment methods.
+
+## Pengaturan produk
+
+- Categories.
+- Units.
+- Variants.
+- Price levels.
+
+## Pengaturan inventory
+
+- Stock.
+- Stock alerts.
+- Stock valuation.
+- Stock transfer.
+- Stock opname.
+
+## Pengaturan user
+
+- Users.
+- Roles.
+- Permissions.
+- Branch access.
+- Warehouse access.
+- Module access.
+
+## Pengaturan lain
+
+- Notifications.
+- Custom fields.
+- Backup.
+- Security.
+- Modules.
+
+---
+
+# 46. RECEIPT
+
+Buat receipt yang dapat dikustomisasi.
+
+Fitur:
+
+- Business name.
+- Logo.
+- Address.
+- Phone.
+- Transaction number.
+- Date.
+- Cashier.
+- Customer.
+- Items.
+- Quantity.
+- Price.
+- Discount.
+- Tax.
+- Payment.
+- Change.
+- Notes.
+- Footer.
+- Barcode atau QR jika diperlukan.
+
+Support:
+
+- Thermal printer 58 mm.
+- Thermal printer 80 mm.
+- Standard printer.
+- Receipt preview.
+- Receipt configuration.
+
+Receipt harus menggunakan Bahasa Indonesia.
+
+---
+
+# 47. BACKUP
+
+Siapkan backup architecture.
+
+Fitur:
+
+- Database backup strategy.
+- Backup documentation.
+- Backup history jika diimplementasikan.
+- Export data.
+- Restore workflow documentation.
+- Google Cloud SQL automated backups.
+- Point-in-time recovery guidance.
+
+Jangan mengklaim backup telah aktif jika belum dikonfigurasi di Google Cloud.
+
+---
+
+# 48. FILE STORAGE
+
+Gunakan Google Cloud Storage untuk:
+
+- Product images.
+- Business logos.
+- Customer documents jika diperlukan.
+- Supplier documents.
+- Attachments.
+- Receipt assets.
+- Business documents.
+
+Jangan menyimpan file besar secara langsung di database jika tidak diperlukan.
+
+Gunakan signed URLs atau mekanisme akses yang aman.
+
+Validasi file upload.
+
+---
+
+# 49. SECURITY
+
+Implementasikan:
+
+- Secure authentication.
+- Password hashing.
+- Session expiration.
+- RBAC.
+- Permission-based authorization.
+- Tenant isolation.
+- Branch isolation.
+- Input validation.
+- SQL injection protection.
+- CSRF protection jika applicable.
+- Rate limiting.
+- Audit logs.
+- Secure error handling.
+- Environment variables.
+- Secret management.
+- Backend authorization.
+- Secure database connections.
+- File access protection.
+
+Jangan mengekspos:
+
+- Database credentials.
+- Secret keys.
+- Private API keys.
+- Environment secrets.
+
+Jangan menaruh secret dalam client-side code.
+
+---
+
+# 50. AUDIT LOG
+
+Buat audit logs.
+
+Catat aktivitas penting:
+
+- Login.
+- Logout.
+- User creation.
+- User update.
+- User deactivation.
+- Role changes.
+- Permission changes.
+- Branch access changes.
+- Product changes.
+- Stock adjustment.
+- Stock transfer.
+- Purchase.
+- Sale.
+- Refund.
+- Cash movement.
+- Expense.
+- Settings changes.
+
+Audit record:
+
+- Actor.
+- Business.
+- Branch jika applicable.
+- Action.
+- Entity.
+- Entity ID.
+- Timestamp.
+- Metadata yang aman.
+- IP jika tersedia dan sesuai privacy policy.
+
+Jangan mencatat password atau secrets.
+
+---
+
+# 51. NOTIFICATIONS
+
+Buat sistem notification.
+
+Notification dapat digunakan untuk:
+
+- Stock alert.
+- Low stock.
+- Expired products.
+- Receivable overdue.
+- Payable due.
+- Transaction events.
+- Purchase events.
+- Rental overdue.
+- Booking.
+- Shift events.
+
+Notifications harus dapat diatur.
+
+---
+
+# 52. RESPONSIVE DESIGN
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Desktop:
+
+- Sidebar.
+- Dashboard.
+- Tables.
+- POS.
+
+Tablet:
+
+- Responsive navigation.
+- POS.
+- Product management.
+
+Mobile:
+
+- Mobile navigation.
+- Responsive tables.
+- POS jika memungkinkan.
+- Business management.
+- Reports.
+
+Jangan hanya mengecilkan desktop UI.
+
+Buat layout yang benar-benar responsif.
+
+---
+
+# 53. PWA DAN OFFLINE
+
+Jika memungkinkan, buat PWA.
+
+Offline mode harus memiliki batasan yang jelas.
+
+Prioritas offline:
+
+- POS.
+- Product cache.
+- Cart.
+- Held transactions lokal.
+- Offline transaction queue.
+
+Offline transactions harus disinkronkan dengan server secara aman.
+
+Implementasikan:
+
+- Sync status.
+- Conflict handling.
+- Idempotency.
+- Duplicate prevention.
+- Data integrity.
+
+Jangan mengklaim offline mode berfungsi jika belum diimplementasikan.
+
+Jangan mengizinkan offline mode merusak stock atau payment integrity.
+
+Jika offline mode belum dapat diimplementasikan, siapkan architecture dan dokumentasi.
+
+---
+
+# 54. APPLICATION STRUCTURE
+
+Buat project structure modular.
+
+Pisahkan:
+
+- App.
+- UI components.
+- Layouts.
+- API.
+- Backend services.
+- Database.
+- Auth.
+- Permissions.
+- Business modules.
+- POS.
+- Inventory.
+- Purchase.
+- Finance.
+- Reports.
+- User management.
+- Settings.
+- Tests.
+
+Gunakan reusable components.
+
+Gunakan proper type definitions.
+
+Gunakan consistent naming.
+
+Jangan membuat satu file yang terlalu besar.
+
+Jangan membuat seluruh application logic dalam satu page component.
+
+---
+
+# 55. IMPLEMENTATION PHASES
+
+Implementasikan secara bertahap.
+
+## Phase 1 — Core infrastructure
+
+- Project setup.
+- UI design system.
+- Database architecture.
+- PostgreSQL.
+- Migration.
+- Authentication.
+- User sessions.
+- Business setup.
+- Business configuration engine.
+- Business switcher.
+- Dashboard.
+- Branch management.
+
+## Phase 2 — Product and inventory
+
+- Product management.
+- Categories.
+- Barcode.
+- Product variants.
+- Inventory.
+- Stock movements.
+- Stock adjustment.
+- Stock opname.
+- Warehouse.
+- Stock transfer.
+
+## Phase 3 — POS
+
+- POS.
+- Product search.
+- Barcode.
+- Cart.
+- Customer.
+- Discount.
+- Tax.
+- Payment.
+- Receipt.
+- Hold transaction.
+- Resume transaction.
+- Refund.
+- Transaction history.
+
+## Phase 4 — Purchase
+
+- Supplier.
+- Purchase orders.
+- Goods receiving.
+- Purchase returns.
+- Supplier payment.
+- Payables.
+
+## Phase 5 — Finance
+
+- Expenses.
+- Cash management.
+- Cash sessions.
+- Receivables.
+- Payables.
+- Payment records.
+
+## Phase 6 — Reports
+
+- Sales.
+- Profit.
+- Inventory.
+- Purchase.
+- Expenses.
+- Receivables.
+- Payables.
+- Cash.
+- Customers.
+- Suppliers.
+- Export.
+
+## Phase 7 — Business modules
+
+- Restaurant.
+- Cafe.
+- Laundry.
+- Barbershop.
+- Salon.
+- Workshop.
+- Rental.
+- Gaming center.
+- Hotel.
+- Distributor.
+- Custom business.
+
+## Phase 8 — User management
+
+- User management.
+- Role management.
+- Custom permissions.
+- Branch access.
+- Warehouse access.
+- Module access.
+- Login history.
+- Audit logs.
+
+## Phase 9 — Security
+
+- RBAC audit.
+- Tenant isolation.
+- Session revocation.
+- Rate limiting.
+- Security validation.
+- Financial integrity.
+
+## Phase 10 — Google Cloud deployment
+
+- Cloud SQL configuration.
+- Cloud Run.
+- Cloud Storage.
+- Secret Manager.
+- Logging.
+- Monitoring.
+- Deployment documentation.
+- Migration deployment.
+- Production environment.
+
+---
+
+# 56. IMPLEMENTATION RULES
+
+Rules that must be followed:
+
+1. Do not build only a mockup.
+2. Do not build only a landing page.
+3. Do not build only a dashboard.
+4. Do not use dummy buttons.
+5. Do not use mock data as a substitute for database functionality.
+6. Do not use localStorage as the main database.
+7. Do not use Firebase Firestore as the primary database.
+8. Do not use Lucide icons.
+9. Do not use Font Awesome.
+10. Do not use emoji as UI icons.
+11. Do not wrap every icon in a box.
+12. Do not create excessive cards.
+13. Do not create excessive rounded boxes.
+14. Do not create excessive gradients.
+15. Do not expose database credentials.
+16. Do not bypass backend authorization.
+17. Do not bypass tenant isolation.
+18. Do not create fake reports.
+19. Do not create fake transaction records in production.
+20. Do not pretend Cloud SQL is connected if it is not.
+
+All buttons must have real functionality or be clearly marked as not implemented.
+
+All forms must have validation.
+
+All major data must come from the database.
+
+All financial operations must be transaction-safe.
+
+All user access must be validated on backend.
+
+All business-related data must be isolated.
+
+---
+
+# 57. TESTING
+
+Create tests.
+
+Prioritize:
+
+- Authentication.
+- User permissions.
+- Tenant isolation.
+- Branch isolation.
+- POS checkout.
+- Duplicate checkout prevention.
+- Stock deduction.
+- Purchase receiving.
+- Refund.
+- Cash management.
+- Receivables.
+- Payables.
+- Role permissions.
+- Business module configuration.
+
+Test real workflows.
+
+Workflow example:
+
+1. Create business.
+2. Create branch.
+3. Create warehouse.
+4. Create product.
+5. Set opening stock.
+6. Create customer.
+7. Create supplier.
+8. Purchase product.
+9. Receive stock.
+10. Sell product.
+11. Process payment.
+12. Verify stock reduction.
+13. Verify transaction.
+14. Verify payment.
+15. Verify cash.
+16. Verify report.
+17. Process refund.
+18. Verify stock movement.
+19. Verify refund.
+20. Verify audit log.
+
+Ensure the application is consistent.
+
+---
+
+# 58. FINAL BUILD INSTRUCTIONS
+
+Mulai membangun aplikasi sekarang.
+
+Jangan berhenti hanya pada penjelasan arsitektur.
+
+Implementasikan project.
+
+Buat frontend.
+
+Buat backend.
+
+Buat database schema.
+
+Buat migrations.
+
+Buat seed.
+
+Buat authentication.
+
+Buat business management.
+
+Buat user management.
+
+Buat POS.
+
+Buat inventory.
+
+Buat purchase.
+
+Buat finance.
+
+Buat reports.
+
+Buat business modules.
+
+Buat UI berbahasa Indonesia.
+
+Gunakan desain modern dan minimalis.
+
+Gunakan Material Symbols.
+
+Jangan menggunakan icon box berlebihan.
+
+Jangan menggunakan card berlebihan.
+
+Pastikan aplikasi benar-benar terhubung dengan backend dan database ketika konfigurasi tersedia.
+
+Jika seluruh aplikasi tidak dapat diselesaikan dalam satu iterasi, selesaikan Phase 1 secara penuh terlebih dahulu, kemudian lanjutkan Phase berikutnya.
+
+Jangan merusak functionality yang sudah selesai ketika mengimplementasikan phase berikutnya.
+
+Prioritaskan functionality, security, data integrity, usability, dan maintainability.
+
+Buat aplikasi yang siap dikembangkan menjadi software bisnis profesional dan SaaS multi-tenant di masa depan.
